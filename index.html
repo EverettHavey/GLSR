@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Gathering Lone Spur Ranch</title>
+    <style>
+        :root { --primary: #3e2723; --accent: #b87333; --light: #faf9f6; --white: #ffffff; --text: #333; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Georgia', serif; background: var(--light); color: var(--text); line-height: 1.6; }
+        
+        /* Navigation */
+        nav { background: var(--white); display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.1); border-bottom: 3px solid var(--accent); }
+        .logo { font-weight: 900; font-size: 1.5rem; color: var(--primary); text-decoration: none; text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; transition: 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        
+        /* Hamburger */
+        .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+        .hamburger div { width: 25px; height: 3px; background: var(--primary); }
+
+        @media (max-width: 1024px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); padding: 30px; text-align: center; box-shadow: 0 10px 10px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+        }
+
+        /* Hero */
+        .hero { height: 85vh; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/hero_main.jpg') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-align: center; padding: 20px; }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 5rem); text-transform: uppercase; letter-spacing: 5px; margin-bottom: 10px; text-shadow: 2px 2px 15px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; max-width: 700px; margin-bottom: 30px; font-style: italic; }
+        .btn { display: inline-block; background: var(--accent); color: #fff; padding: 15px 40px; text-decoration: none; border-radius: 0; font-weight: bold; text-transform: uppercase; transition: 0.3s; border: 2px solid transparent; cursor: pointer; }
+        .btn:hover { background: transparent; border-color: #fff; }
+
+        /* Content */
+        .container { padding: 80px 8%; max-width: 1400px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; color: var(--primary); text-transform: uppercase; letter-spacing: 2px; }
+        .section-title::after { content: ''; display: block; width: 60px; height: 3px; background: var(--accent); margin: 15px auto; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .card { background: var(--white); overflow: hidden; box-shadow: 0 5px 25px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .card img { width: 100%; height: 300px; object-fit: cover; }
+        .card-body { padding: 30px; }
+        .card-body h3 { margin-bottom: 15px; color: var(--primary); font-size: 1.5rem; }
+
+        footer { background: var(--primary); color: #fff; padding: 60px 8%; text-align: center; border-top: 5px solid var(--accent); }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Lone Spur Ranch</a>
+        <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a><a href="about.html">About</a><a href="gatherings.html">Gatherings</a><a href="motorsports.html">Motorsports</a><a href="riding.html">Riding</a><a href="tours.html">Tours</a><a href="trips.html">Trips</a><a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Legacy & Land</h1>
+        <p>A Premier Texas Hill Country Experience</p>
+        <a href="contact.html" class="btn">Explore the Ranch</a>
+    </header>
+
+    <section class="container">
+        <div class="section-title">
+            <h2>The Ranch Life</h2>
+            <p>Experience the spirit of Bandera through our world-class facilities.</p>
+        </div>
+        <div class="grid">
+            <div class="card"><img src="images/home_1.jpg"><div class="card-body"><h3>Authentic Heritage</h3><p>Preserving the cowboy way of life since the ranch's inception.</p></div></div>
+            <div class="card"><img src="images/home_2.jpg"><div class="card-body"><h3>Luxury Lodging</h3><p>Rustic charm meets modern comfort in our guest cabins.</p></div></div>
+            <div class="card"><img src="images/home_3.jpg"><div class="card-body"><h3>Grand Pavilions</h3><p>The perfect setting for massive gatherings and community events.</p></div></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Gathering Lone Spur Ranch | 123 Ranch Road, Bandera, TX | &copy; 2025</p>
+    </footer>
+
+    <script>
+        function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }
+    </script>
+</body>
+</html>

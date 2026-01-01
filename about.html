@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Lone Spur Ranch</title>
+    <style>
+        /* Shared Styles */
+        :root { --primary: #3e2723; --accent: #b87333; --light: #faf9f6; --white: #ffffff; --text: #333; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Georgia', serif; background: var(--light); color: var(--text); line-height: 1.6; }
+        nav { background: var(--white); display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 15px rgba(0,0,0,0.1); border-bottom: 3px solid var(--accent); }
+        .logo { font-weight: 900; font-size: 1.5rem; color: var(--primary); text-decoration: none; text-transform: uppercase; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--primary); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; transition: 0.3s; }
+        @media (max-width: 1024px) { .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); padding: 30px; } .nav-links.active { display: flex; } }
+        
+        /* About Specific */
+        .sub-hero { height: 50vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/about_hero.jpg') center/cover; display: flex; align-items: center; justify-content: center; color: #fff; }
+        .container { padding: 80px 8%; max-width: 1400px; margin: auto; }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 50px; }
+        .founder-card { text-align: center; background: white; padding: 20px; border: 1px solid #ddd; }
+        .founder-card img { width: 100%; height: 400px; object-fit: cover; filter: sepia(0.2); transition: 0.3s; }
+        .founder-card img:hover { filter: sepia(0); }
+        .founder-card h3 { margin-top: 15px; color: var(--primary); font-size: 1.4rem; }
+        .founder-card p { color: var(--accent); font-weight: bold; font-size: 0.9rem; margin-bottom: 10px; }
+        footer { background: var(--primary); color: #fff; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">Lone Spur Ranch</a>
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a><a href="about.html">About</a><a href="gatherings.html">Gatherings</a><a href="motorsports.html">Motorsports</a><a href="riding.html">Riding</a><a href="tours.html">Tours</a><a href="trips.html">Trips</a><a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="sub-hero"><h1>Our Story</h1></div>
+
+    <main class="container">
+        <div style="text-align: center; max-width: 800px; margin: auto; margin-bottom: 80px;">
+            <h2>Rooted in Bandera</h2>
+            <p>The Lone Spur was born from a passion for the open range and the belief that the best memories are made at the "gathering." We are a family-operated ranch dedicated to high-quality livestock, motorsports, and western adventure.</p>
+        </div>
+
+        <h2 style="text-align:center; text-transform:uppercase;">The Founders & Staff</h2>
+        <div class="team-grid">
+            <div class="founder-card">
+                <img src="images/founder_1.jpg" alt="Founder John">
+                <h3>John "Tex" Walker</h3>
+                <p>OWNER & VISIONARY</p>
+                <small>A 4th generation rancher with a love for high-speed motorsports.</small>
+            </div>
+            <div class="founder-card">
+                <img src="images/founder_2.jpg" alt="Founder Sarah">
+                <h3>Sarah Walker</h3>
+                <p>OPERATIONS & HOSPITALITY</p>
+                <small>Sarah ensures every guest feels the warmth of Texas hospitality.</small>
+            </div>
+            <div class="founder-card">
+                <img src="images/staff_1.jpg" alt="Lead Wrangler">
+                <h3>Colton Reeves</h3>
+                <p>LEAD WRANGLER</p>
+                <small>Expert in trail navigation and horse training.</small>
+            </div>
+        </div>
+    </main>
+    <footer>&copy; 2025 Gathering Lone Spur Ranch</footer>
+    <script>function toggleMenu() { document.getElementById('navLinks').classList.toggle('active'); }</script>
+</body>
+</html>
